@@ -7,6 +7,7 @@ import './styles/worlds.css';
 import { qs, watchPerformance } from './env';
 import { Story } from './story';
 
+document.documentElement.classList.add('js');
 watchPerformance();
 
 const host = qs(document, '#stage');

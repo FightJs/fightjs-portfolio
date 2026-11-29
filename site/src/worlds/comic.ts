@@ -157,9 +157,9 @@ function panels(): string {
     <div class="pn b1c"><div class="pn-in">
       <div class="pn-head"><h4>脚本审核 · 逐格候选</h4><span class="cm-pill">第 1 话 · 3 格</span></div>
       <ul class="script">
-        <li data-srow="0"><b>1话/01格</b><span>中景 平视 · 阿青停在旧院木门前</span><em data-cand>候选</em></li>
-        <li data-srow="1"><b>1话/02格</b><span>特写 俯拍 · 石桌泛黄信封字迹</span><em data-cand>候选</em></li>
-        <li data-srow="2"><b>1话/03格</b><span>远景 仰视 · 风动枝叶空窗棂</span><em>待审核</em></li>
+        <li data-srow="0"><b>01格</b><span>中景 · 阿青停在木门前</span><em data-cand>候选</em></li>
+        <li data-srow="1"><b>02格</b><span>特写 · 石桌泛黄信封</span><em data-cand>候选</em></li>
+        <li data-srow="2"><b>03格</b><span>远景 · 风动枝叶空窗</span><em>待审核</em></li>
       </ul>
     </div></div>`;
 
@@ -179,13 +179,13 @@ function panels(): string {
         <span class="zoom">64%</span>
       </div>
       <div class="cm-ws-body">
-        <div class="cm-thumbs" aria-hidden="true">
+        <div class="cm-thumbs" data-no-advance>
           <div class="cm-thumb on" data-thumb="0">${art('rooftop', '第 1 格缩略图')}<span>1格 · v2</span></div>
           <div class="cm-thumb" data-thumb="1">${art('hall', '第 2 格缩略图')}<span>2格 · v1</span></div>
           <div class="cm-thumb" data-thumb="2">${art('street', '第 3 格缩略图')}<span>3格 · v1</span></div>
         </div>
         <div class="art-wrap">
-          ${art('rooftop', '分镜画面：黄昏屋顶上的两个人影')}
+          <div class="art-slot" data-art-slot>${art('rooftop', '分镜画面：黄昏屋顶上的两个人影')}</div>
           <span class="art-tag" aria-hidden="true">模拟 · 示意画面</span>
           <div class="cm-anno-box" data-anno-box aria-hidden="true"></div>
           <div class="cm-anno-shield" data-anno-shield aria-hidden="true"></div>
@@ -204,7 +204,7 @@ function panels(): string {
     </div></div>
     <div class="pn b2c"><div class="pn-in strip">
       <div class="pn-head"><h4>本话条漫成片序列</h4><div class="cm-head-pills"><span class="cm-pill sim">模拟 · 示意</span><span class="cm-pill">第 1 话 1–3 格</span></div></div>
-      <div class="strip-row">
+      <div class="strip-row" data-no-advance>
         <div class="strip-cell" data-scell="0">${art('rooftop', '第 1 话 第 1 格')}<span class="strip-badge">01 已采用</span></div>
         <div class="strip-cell" data-scell="1">${art('hall', '第 1 话 第 2 格')}<span class="strip-badge">02 保护区</span></div>
         <div class="strip-cell" data-scell="2">${art('street', '第 1 话 第 3 格')}<span class="strip-badge">03 待终审</span></div>
@@ -391,7 +391,13 @@ function create(): WorldInst {
       panel.style.transform = `perspective(1600px) rotateY(${(-rx * 1.8).toFixed(2)}deg) rotateX(${(ry * 1.3).toFixed(2)}deg)`;
     }
   };
+  const onPtrLeave = () => {
+    ptr.x = -999;
+    ptr.y = -999;
+    panel.style.transform = '';
+  };
   root.addEventListener('pointermove', onPtr);
+  root.addEventListener('pointerleave', onPtrLeave);
   const onResizeAmb = () => {
     if (actx && (aRun || env.reduced)) {
       const was = aRun;
@@ -599,6 +605,55 @@ function create(): WorldInst {
   }
 
   /* ---------- beat 2: Konva marquee + protection shield + v1/v2 compare ---------- */
+  const thumbs = qsa(root, '[data-thumb]');
+  const scellsAll = qsa(root, '[data-scell]');
+  const artSlot = qs(root, '[data-art-slot]');
+  const wsTitle = qs(root, '.cm-ws-head b');
+  const ART_KINDS: ['rooftop' | 'hall' | 'street', string, string][] = [
+    ['rooftop', '分镜画面：黄昏屋顶上的两个人影', '1话 · 1格'],
+    ['hall', '分镜画面：旧院回廊与尽头的门', '1话 · 2格'],
+    ['street', '分镜画面：雨夜街巷与灯牌倒影', '1话 · 3格'],
+  ];
+  const selectPanelArt = (idx: number, animate = true) => {
+    const [kind, lbl, titleText] = ART_KINDS[idx] ?? ART_KINDS[0];
+    thumbs.forEach((t, i) => t.classList.toggle('on', i === idx));
+    scellsAll.forEach((c, i) => c.classList.toggle('on', i === idx));
+    wsTitle.textContent = titleText;
+    artSlot.innerHTML = art(kind, lbl);
+    if (animate && !env.reduced) {
+      void anim(artSlot, [{ opacity: 0.4, transform: 'scale(1.03)' }, { opacity: 1, transform: 'none' }], { duration: 280 });
+    }
+  };
+  thumbs.forEach((t, i) => {
+    t.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectPanelArt(i, true);
+    });
+  });
+  scellsAll.forEach((c, i) => {
+    c.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectPanelArt(i, true);
+    });
+  });
+  const cmpBtnEl = qs(root, '[data-cmp-btn]');
+  const cmpLineEl = qs(root, '[data-cmp-line]');
+  cmpBtnEl.setAttribute('data-no-advance', '');
+  cmpBtnEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cmpBtnEl.classList.add('on');
+    void anim(
+      cmpLineEl,
+      [
+        { transform: 'translateX(4%)', opacity: 0 },
+        { transform: 'translateX(14%)', opacity: 1, offset: 0.12 },
+        { transform: 'translateX(92%)', opacity: 1, offset: 0.88 },
+        { transform: 'translateX(98%)', opacity: 0 },
+      ],
+      { duration: 760, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    ).then(() => cmpBtnEl.classList.remove('on'));
+  });
+
   async function tlBeat2(sc: Scope) {
     const tools = qsa(root, '.tools [data-tool]');
     const setTool = (t: string) => tools.forEach((el) => el.classList.toggle('on', el.dataset.tool === t));
@@ -611,6 +666,7 @@ function create(): WorldInst {
     const note2 = qs(root, '[data-note="2"]');
     const scells = qsa(root, '[data-scell]');
 
+    selectPanelArt(0, false);
     reset(box, shield, cmpLine);
     box.style.opacity = '0';
     shield.style.opacity = '0';

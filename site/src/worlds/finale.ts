@@ -32,7 +32,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['FastAPI', 'SQLAlchemy Async', 'React 18', 'TypeScript', 'D3', 'Fernet BYOK'],
     repo: 'https://github.com/FightJs/GraphRAG-Agent',
     live: 'https://fightjs.github.io/GraphRAG-Agent/',
-    liveLabel: '在线体验',
+    liveLabel: '查看项目主页',
     previewKind: 'graphrag',
   },
   {

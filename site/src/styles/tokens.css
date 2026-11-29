@@ -36,6 +36,7 @@
 
   --radius-ui: calc(var(--u) * 10);
   --radius-pill: 999px;
+  --radius-round: 50%;
   --rule-hair: 1px;
 
   --font-display: "Sora Variable", "Noto Serif SC Variable", "Songti SC", "STSong", serif;
@@ -74,15 +75,25 @@
   --g-accent-ink: oklch(15% 0.045 268);
   --g-focus: oklch(88% 0.12 95);
 
-  --g-ui-bg: oklch(97.6% 0.006 268);
-  --g-ui-surface: oklch(99.2% 0.003 268);
+  --g-ui-canvas: oklch(97.6% 0.006 268);
+  --g-ui-sheet: oklch(99.2% 0.003 268);
   --g-ui-ink: oklch(24% 0.035 268);
-  --g-ui-muted: oklch(48% 0.035 268);
+  --g-ui-muted: oklch(46% 0.035 268);
   --g-ui-rule: oklch(88% 0.014 268);
-  --g-ui-accent: oklch(44% 0.21 268);
-  --g-ui-accent-ink: oklch(98% 0.01 268);
+  --g-ui-accent: oklch(42% 0.21 268);
+  --g-ui-accent-ink: oklch(98.5% 0.008 268);
   --g-ui-accent-soft: oklch(94% 0.04 268);
-  --g-ui-warn: oklch(56% 0.16 55);
+  --g-ui-warn: oklch(44% 0.15 55);
+  --g-ui-warn-soft: oklch(95% 0.035 65);
+  --g-ui-ok: oklch(44% 0.14 152);
+  --g-ui-ok-soft: oklch(93% 0.04 152);
+  --g-ui-dot: oklch(84% 0.025 268 / 55%);
+  --g-pulse: oklch(62% 0.22 268);
+  --g-rrf-vec: oklch(52% 0.19 258);
+  --g-rrf-kw: oklch(54% 0.16 55);
+  --g-rrf-kg: oklch(50% 0.19 300);
+  --g-cluster-ring: oklch(48% 0.08 268);
+  --g-ui-xray: oklch(96% 0.012 268);
   --g-ui-shadow: oklch(5% 0.05 268 / 55%);
 
   --g-node-person: oklch(56% 0.18 258);
@@ -93,14 +104,14 @@
   --g-node-other: oklch(46% 0.03 265);
   --g-edge: oklch(68% 0.03 268);
 
-  --g-fmt-pdf: oklch(46% 0.2 25);
-  --g-fmt-docx: oklch(44% 0.17 255);
-  --g-fmt-xlsx: oklch(42% 0.14 150);
-  --g-fmt-pptx: oklch(46% 0.17 45);
-  --g-fmt-html: oklch(46% 0.15 320);
-  --g-fmt-txt: oklch(42% 0.03 265);
-  --g-fmt-md: oklch(42% 0.08 240);
-  --g-fmt-csv: oklch(42% 0.12 175);
+  --g-fmt-pdf: oklch(44% 0.2 25);
+  --g-fmt-docx: oklch(42% 0.17 255);
+  --g-fmt-xlsx: oklch(40% 0.14 150);
+  --g-fmt-pptx: oklch(43% 0.17 45);
+  --g-fmt-html: oklch(43% 0.15 320);
+  --g-fmt-txt: oklch(40% 0.03 265);
+  --g-fmt-md: oklch(40% 0.08 240);
+  --g-fmt-csv: oklch(40% 0.12 175);
 
   /* ---- World 2: Live Craft palette primitives ---- */
   --s-paper: oklch(95.5% 0.018 175);
@@ -113,21 +124,40 @@
   --s-accent-ink: oklch(97% 0.012 175);
   --s-focus: oklch(55% 0.18 255);
 
-  --s-ui-bg: oklch(98.4% 0.008 175);
-  --s-ui-surface: oklch(99.3% 0.004 175);
+  --s-ui-canvas: oklch(98.4% 0.008 175);
+  --s-ui-sheet: oklch(99.3% 0.004 175);
   --s-ui-card: oklch(95.2% 0.014 175);
   --s-ui-ink: oklch(25% 0.045 175);
-  --s-ui-muted: oklch(46% 0.04 175);
+  --s-ui-muted: oklch(45% 0.04 175);
   --s-ui-rule: oklch(86% 0.022 175);
   --s-ui-chip: oklch(91% 0.035 175);
   --s-ui-accent: oklch(34% 0.08 175);
-  --s-ui-accent-ink: oklch(98% 0.012 175);
-  --s-ui-accent-soft: oklch(90% 0.045 175);
+  --s-ui-accent-ink: oklch(98.5% 0.01 175);
+  --s-ui-accent-soft: oklch(91.5% 0.04 175);
   --s-ui-bubble-user: oklch(34% 0.08 175);
   --s-ui-bubble-ai: oklch(94.5% 0.02 175);
   --s-ui-warn: oklch(60% 0.15 40);
+  --s-ui-warn-soft: oklch(93.5% 0.045 50);
+  --s-ui-warn-ink: oklch(42% 0.13 42);
+  --s-ui-ok: oklch(38% 0.11 155);
+  --s-ui-ok-soft: oklch(92% 0.04 155);
   --s-ui-shadow: oklch(30% 0.05 175 / 22%);
   --s-ring: oklch(72% 0.07 175);
+
+  --s-json-key: oklch(38% 0.12 245);
+  --s-json-val: oklch(36% 0.12 160);
+  --s-json-punct: oklch(52% 0.03 175);
+
+  --s-3d-floor: oklch(94% 0.015 175);
+  --s-3d-grid: oklch(78% 0.03 175 / 55%);
+  --s-3d-wall: oklch(34% 0.055 175);
+  --s-3d-wall-face: oklch(88% 0.025 175);
+  --s-3d-beam: oklch(80% 0.14 85 / 28%);
+  --s-3d-rim: oklch(64% 0.13 195);
+  --s-3d-fov: oklch(46% 0.13 255);
+  --s-3d-accent: oklch(40% 0.09 175);
+  --s-3d-pool: oklch(84% 0.12 85 / 32%);
+  --s-fly: oklch(42% 0.11 175);
 
   --s-plan-room: oklch(98% 0.01 175);
   --s-plan-wall: oklch(35% 0.06 175);
@@ -146,18 +176,18 @@
   --c-accent-ink: oklch(20% 0.04 125);
   --c-focus: oklch(88% 0.12 215);
 
-  --c-ui-bg: oklch(96.5% 0.004 110);
-  --c-ui-surface: oklch(98.6% 0.003 110);
+  --c-ui-paper: oklch(96.5% 0.004 110);
+  --c-ui-sheet: oklch(98.8% 0.003 110);
   --c-ui-ink: oklch(21% 0.01 110);
-  --c-ui-muted: oklch(46% 0.015 110);
+  --c-ui-muted: oklch(45% 0.015 110);
   --c-ui-rule: oklch(86% 0.008 110);
   --c-ui-accent: oklch(88% 0.15 125);
   --c-ui-accent-ink: oklch(20% 0.04 125);
-  --c-ui-olive: oklch(42% 0.08 125);
-  --c-ui-olive-soft: oklch(93% 0.035 125);
+  --c-ui-olive: oklch(40% 0.085 125);
+  --c-ui-olive-soft: oklch(93.5% 0.032 125);
   --c-ui-amber-soft: oklch(94% 0.038 85);
-  --c-ui-amber-ink: oklch(40% 0.095 65);
-  --c-ui-coral: oklch(64% 0.155 30);
+  --c-ui-amber-ink: oklch(38% 0.095 65);
+  --c-ui-coral: oklch(48% 0.175 28);
   --c-ui-coral-soft: oklch(93% 0.04 30);
   --c-ui-canvas: oklch(18% 0.006 110);
   --c-ui-shadow: oklch(2% 0.01 110 / 60%);
@@ -223,17 +253,6 @@
   --color-accent-ink: var(--g-accent-ink);
   --color-focus: var(--g-focus);
 
-  --ui-bg: var(--g-ui-bg);
-  --ui-surface: var(--g-ui-surface);
-  --ui-ink: var(--g-ui-ink);
-  --ui-muted: var(--g-ui-muted);
-  --ui-rule: var(--g-ui-rule);
-  --ui-accent: var(--g-ui-accent);
-  --ui-accent-ink: var(--g-ui-accent-ink);
-  --ui-accent-soft: var(--g-ui-accent-soft);
-  --ui-warn: var(--g-ui-warn);
-  --ui-shadow: var(--g-ui-shadow);
-
   --node-person: var(--g-node-person);
   --node-place: var(--g-node-place);
   --node-concept: var(--g-node-concept);
@@ -264,20 +283,6 @@
   --color-accent-ink: var(--s-accent-ink);
   --color-focus: var(--s-focus);
 
-  --ui-bg: var(--s-ui-bg);
-  --ui-surface: var(--s-ui-surface);
-  --ui-card: var(--s-ui-card);
-  --ui-ink: var(--s-ui-ink);
-  --ui-muted: var(--s-ui-muted);
-  --ui-rule: var(--s-ui-rule);
-  --ui-chip: var(--s-ui-chip);
-  --ui-accent: var(--s-ui-accent);
-  --ui-accent-ink: var(--s-ui-accent-ink);
-  --ui-accent-soft: var(--s-ui-accent-soft);
-  --ui-bubble-user: var(--s-ui-bubble-user);
-  --ui-bubble-ai: var(--s-ui-bubble-ai);
-  --ui-warn: var(--s-ui-warn);
-  --ui-shadow: var(--s-ui-shadow);
   --ring: var(--s-ring);
 
   --plan-room: var(--s-plan-room);
@@ -298,22 +303,6 @@
   --color-accent: var(--c-accent);
   --color-accent-ink: var(--c-accent-ink);
   --color-focus: var(--c-focus);
-
-  --ui-bg: var(--c-ui-bg);
-  --ui-surface: var(--c-ui-surface);
-  --ui-ink: var(--c-ui-ink);
-  --ui-muted: var(--c-ui-muted);
-  --ui-rule: var(--c-ui-rule);
-  --ui-accent: var(--c-ui-accent);
-  --ui-accent-ink: var(--c-ui-accent-ink);
-  --ui-olive: var(--c-ui-olive);
-  --ui-olive-soft: var(--c-ui-olive-soft);
-  --ui-amber-soft: var(--c-ui-amber-soft);
-  --ui-amber-ink: var(--c-ui-amber-ink);
-  --ui-coral: var(--c-ui-coral);
-  --ui-coral-soft: var(--c-ui-coral-soft);
-  --ui-canvas: var(--c-ui-canvas);
-  --ui-shadow: var(--c-ui-shadow);
 
   --art-sky-top: var(--c-art-sky-top);
   --art-sky-mid: var(--c-art-sky-mid);
