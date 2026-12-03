@@ -34,7 +34,7 @@
 
 ### 1. GraphRAG-Agent · 知识图谱与多模态检索问答
 
-> 仓库：[FightJs/GraphRAG-Agent](https://github.com/FightJs/GraphRAG-Agent) ｜ 在线演示：[GitHub Pages](https://fightjs.github.io/GraphRAG-Agent/) ｜ 技术栈：`FastAPI` · `SQLAlchemy Async` · `React 18` · `TypeScript` · `D3` · `Fernet BYOK`
+> 仓库：[FightJs/GraphRAG-Agent](https://github.com/FightJs/GraphRAG-Agent) ｜ 界面预览：[运行截图](https://github.com/FightJs/GraphRAG-Agent#界面预览) ｜ 技术栈：`FastAPI` · `SQLAlchemy Async` · `React 18` · `TypeScript` · `D3` · `Fernet BYOK`
 
 - **Situation（背景）**：私有知识资料往往散落在 PDF、DOCX、XLSX、PPTX、HTML、MD、CSV、TXT 八种异构格式中，传统向量检索仅能做语义切片召回，难以串联跨文档的实体关系与结构化脉络。
 - **Task（目标）**：构建一套面向私有资料的全栈知识图谱与问答系统，打通多格式解析、图谱构建与可视化编辑，并为用户提供可追溯依据的多模式问答体验。

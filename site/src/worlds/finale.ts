@@ -31,8 +31,8 @@ export const PROJECTS: ProjectItem[] = [
     boundary: '支持单文档与跨文档知识库双模式检索；RRF Agentic 采用启发式子查询拆解并附带文档片段溯源，KG-Only 专注两跳实体关系图谱推理。',
     stack: ['FastAPI', 'SQLAlchemy Async', 'React 18', 'TypeScript', 'D3', 'Fernet BYOK'],
     repo: 'https://github.com/FightJs/GraphRAG-Agent',
-    live: 'https://fightjs.github.io/GraphRAG-Agent/',
-    liveLabel: '查看项目主页',
+    live: 'https://github.com/FightJs/GraphRAG-Agent#界面预览',
+    liveLabel: '查看项目截图',
     previewKind: 'graphrag',
   },
   {
